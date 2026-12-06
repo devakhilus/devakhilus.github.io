@@ -557,6 +557,16 @@
           </div>
         </div>
 
+        <div class="install-card" style="margin-top:18px">
+          <div class="install-head">
+            <strong>Debian &middot; Ubuntu &mdash; add the repository once</strong>
+            <span>apt updates</span>
+          </div>
+          <div class="code"><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v7a2.5 2.5 0 0 0 2.5 2.5"/></svg></button><span class="p">echo</span> "deb [trusted=yes] https://github.com/devakhilus/luminahub/releases/latest/download ./" | sudo tee /etc/apt/sources.list.d/luminahub.list
+<span class="p">sudo apt update &amp;&amp; sudo apt install</span> luminahub</div>
+          <p style="margin:0;color:var(--muted);font-size:13.5px">Once added, LuminaHub is a normal package: every new release arrives with <code style="background:#0a0c11;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12.5px">sudo apt upgrade</code>. Remove it with <code style="background:#0a0c11;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12.5px">sudo rm /etc/apt/sources.list.d/luminahub.list</code>.</p>
+        </div>
+
         <p style="margin:22px 0 0;color:#7f8a9d;font-size:13.5px">
           Then start <strong style="color:var(--text)">LuminaHub</strong> from the applications menu, or run
           <code style="background:#0a0c11;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12.5px">luminahub-gui</code>.
