@@ -1,5 +1,4 @@
 ---
-published: false
 # layout: home
 icon: fab fa-php  # Change icon as needed
 order: 1  # Position of the tab
