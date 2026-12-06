@@ -1,4 +1,5 @@
 ---
+published: false
 layout: post
 title: "How to Create a Static Website Like this  using Chirpy Starter Template"
 date: 2024-09-09

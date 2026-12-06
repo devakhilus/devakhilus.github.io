@@ -1,4 +1,5 @@
 ---
+published: false
 layout: post
 title: "Installing Java for Development on Windows and Linux"
 date: 2024-02-10

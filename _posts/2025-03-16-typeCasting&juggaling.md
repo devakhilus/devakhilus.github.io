@@ -1,4 +1,5 @@
 ---
+published: false
 
 title: "Understanding Type Casting and Juggling in PHP"
 date: 2025-03-16

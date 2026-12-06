@@ -1,4 +1,5 @@
 ---
+published: false
 title: "Understanding String Concatenation in PHP"
 date: 2025-03-16
 layout: post

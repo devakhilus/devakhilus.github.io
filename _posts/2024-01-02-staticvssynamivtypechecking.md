@@ -1,4 +1,5 @@
 ---
+published: false
 layout: post
 title: "Static vs Dynamic Type Checking"
 date: 2024-02-08

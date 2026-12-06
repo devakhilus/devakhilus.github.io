@@ -1,4 +1,5 @@
 ---
+published: false
 layout: post
 title: "Using EGit in Eclipse for GitHub Integration"
 date: 2024-09-05

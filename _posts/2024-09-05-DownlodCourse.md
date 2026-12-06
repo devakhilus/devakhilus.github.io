@@ -1,4 +1,5 @@
 ---
+published: false
 layout: post
 title: "Download Course: Videos and PDFs"
 date: 2027-08-06
