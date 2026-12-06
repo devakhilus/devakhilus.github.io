@@ -119,6 +119,11 @@
 
   .themes { display: flex; align-items: center; gap: 6px; padding: 0 6px; }
 
+  @media (max-width: 480px) {
+    .themes { gap: 4px; padding: 0; }
+    .theme-dot { width: 15px; height: 15px; }
+  }
+
   .theme-dot {
     width: 17px;
     height: 17px;
@@ -133,9 +138,6 @@
   .theme-dot:hover { transform: scale(1.12); }
   .theme-dot[aria-pressed="true"] { border-color: var(--text); }
 
-  @media (max-width: 620px) {
-    .themes { display: none; }
-  }
 
   .colorbar { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
   .colorbar .theme-dot { width: 22px; height: 22px; }
