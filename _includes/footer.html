@@ -42,6 +42,18 @@
       0% { transform: translateY(0); }
       100% { transform: translateY(-5px); }
   }
+
+  /* Navigation tabs are switched off: the sidebar keeps the profile and
+     the mode/social row, but no tab links are shown on any page. */
+  #sidebar nav {
+      display: none !important;
+  }
+
+  @media all and (max-width: 849px) {
+      #sidebar nav {
+          display: none !important;
+      }
+  }
 </style>
 
 <script>
