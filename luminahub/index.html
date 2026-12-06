@@ -435,12 +435,12 @@
         </p>
 
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/devakhilus/luminahub/releases/download/v0.6.3/LuminaHub-0.6.3-x86_64.AppImage">
+          <a class="btn btn-primary" id="dl-appimage" href="https://github.com/devakhilus/luminahub/releases/download/v0.6.3/LuminaHub-0.6.3-x86_64.AppImage">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
             Download AppImage
           </a>
-          <a class="btn btn-ghost" href="https://github.com/devakhilus/luminahub/releases/download/v0.6.3/luminahub-0.6.3-1.x86_64.rpm">.rpm</a>
-          <a class="btn btn-ghost" href="https://github.com/devakhilus/luminahub/releases/download/v0.6.3/luminahub_0.6.3_amd64.deb">.deb</a>
+          <a class="btn btn-ghost" id="dl-rpm" href="https://github.com/devakhilus/luminahub/releases/download/v0.6.3/luminahub-0.6.3-1.x86_64.rpm">.rpm</a>
+          <a class="btn btn-ghost" id="dl-deb" href="https://github.com/devakhilus/luminahub/releases/download/v0.6.3/luminahub_0.6.3_amd64.deb">.deb</a>
           <a class="btn btn-ghost" href="https://github.com/devakhilus/luminahub" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.5 0 0 .9-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
             Source
@@ -450,7 +450,7 @@
         <div class="meta">
           <span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
-            Version 0.6.3
+            <span id="version-text">Version 0.6.3</span>
           </span>
           <span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
@@ -532,8 +532,8 @@
               <strong>Red Hat &middot; Fedora &middot; openSUSE</strong>
               <span>.rpm</span>
             </div>
-            <div class="code"><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v7a2.5 2.5 0 0 0 2.5 2.5"/></svg></button><span class="p">sudo dnf install</span> ./luminahub-0.6.3-1.x86_64.rpm
-<span class="c"># openSUSE: sudo zypper install ./luminahub-0.6.3-1.x86_64.rpm</span></div>
+            <div class="code"><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v7a2.5 2.5 0 0 0 2.5 2.5"/></svg></button><span class="p">sudo dnf install</span> ./<span data-file="rpm">luminahub-0.6.3-1.x86_64.rpm</span>
+<span class="c"># openSUSE: sudo zypper install ./<span data-file="rpm">luminahub-0.6.3-1.x86_64.rpm</span></span></div>
             <p style="margin:0;color:var(--muted);font-size:13.5px">RHEL 10, Rocky, Alma, Fedora and openSUSE. Dependencies are handled by the package itself.</p>
           </div>
 
@@ -542,7 +542,7 @@
               <strong>Debian &middot; Ubuntu</strong>
               <span>.deb</span>
             </div>
-            <div class="code"><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v7a2.5 2.5 0 0 0 2.5 2.5"/></svg></button><span class="p">sudo apt install</span> ./luminahub_0.6.3_amd64.deb</div>
+            <div class="code"><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v7a2.5 2.5 0 0 0 2.5 2.5"/></svg></button><span class="p">sudo apt install</span> ./<span data-file="deb">luminahub_0.6.3_amd64.deb</span></div>
             <p style="margin:0;color:var(--muted);font-size:13.5px">Debian, Ubuntu, Linux Mint, Pop!_OS and anything else that uses apt.</p>
           </div>
 
@@ -551,8 +551,8 @@
               <strong>Any distribution</strong>
               <span>.AppImage</span>
             </div>
-            <div class="code"><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v7a2.5 2.5 0 0 0 2.5 2.5"/></svg></button><span class="p">chmod +x</span> ./LuminaHub-0.6.3-x86_64.AppImage
-<span class="p">./</span>LuminaHub-0.6.3-x86_64.AppImage</div>
+            <div class="code"><button class="copy" type="button" aria-label="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v7a2.5 2.5 0 0 0 2.5 2.5"/></svg></button><span class="p">chmod +x</span> ./<span data-file="appimage">LuminaHub-0.6.3-x86_64.AppImage</span>
+<span class="p">./</span><span data-file="appimage">LuminaHub-0.6.3-x86_64.AppImage</span></div>
             <p style="margin:0;color:var(--muted);font-size:13.5px">No install at all: Arch, Manjaro, Alpine, or anything else. Nothing is written to the system.</p>
           </div>
         </div>
@@ -639,7 +639,7 @@
 
   <footer>
     <div class="wrap foot-in">
-      <div><strong style="color:var(--text)">LuminaHub</strong> by Akhil Uthaman &middot; <span style="color:#7f8a9d">v0.6.3</span></div>
+      <div><strong style="color:var(--text)">LuminaHub</strong> by Akhil Uthaman &middot; <span style="color:#7f8a9d" id="foot-version">v0.6.3</span></div>
       <div class="foot-links">
         <a href="https://github.com/devakhilus/luminahub" target="_blank" rel="noopener">Source</a>
         <a href="https://github.com/devakhilus/luminahub/releases" target="_blank" rel="noopener">Releases</a>
@@ -679,6 +679,58 @@
       }
     });
   });
+</script>
+
+<script>
+  // Keep the page in step with GitHub: the newest release decides the version and the downloads.
+  (function () {
+    var repo = 'devakhilus/luminahub';
+    fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (release) {
+        if (!release || !release.tag_name) { return; }
+        var version = String(release.tag_name).replace(/^v/i, '');
+        // Marks the page as synced, which is also handy when checking it by hand.
+        document.documentElement.setAttribute('data-release', version);
+
+        var v = document.getElementById('version-text');
+        if (v) { v.textContent = 'Version ' + version; }
+        var foot = document.getElementById('foot-version');
+        if (foot) { foot.textContent = 'v' + version; }
+
+        var assets = release.assets || [];
+        function assetEndingWith(suffix) {
+          for (var i = 0; i < assets.length; i += 1) {
+            var name = String(assets[i].name || '').toLowerCase();
+            if (name.slice(-suffix.length) === suffix) { return assets[i]; }
+          }
+          return null;
+        }
+
+        var files = {
+          appimage: assetEndingWith('.appimage'),
+          rpm: assetEndingWith('.rpm'),
+          deb: assetEndingWith('.deb')
+        };
+
+        function pointLink(id, asset) {
+          var link = document.getElementById(id);
+          if (link && asset) { link.href = asset.browser_download_url; }
+        }
+        pointLink('dl-appimage', files.appimage);
+        pointLink('dl-rpm', files.rpm);
+        pointLink('dl-deb', files.deb);
+
+        var nodes = document.querySelectorAll('[data-file]');
+        for (var n = 0; n < nodes.length; n += 1) {
+          var asset = files[nodes[n].getAttribute('data-file')];
+          if (asset) { nodes[n].textContent = asset.name; }
+        }
+      })
+      .catch(function () { /* offline or rate limited: keep the version written into the page */ });
+  })();
 </script>
 </body>
 </html>
