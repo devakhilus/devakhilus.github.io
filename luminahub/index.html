@@ -21,6 +21,8 @@
     --muted: #97a1b4;
     --accent: #4f8dff;
     --accent-2: #7c5cff;
+    --accent-rgb: 79, 141, 255;
+    --accent2-rgb: 124, 92, 255;
     --ok: #2fbf71;
     --radius: 16px;
   }
@@ -44,8 +46,8 @@
     position: fixed;
     inset: -30% -10% auto -10%;
     height: 62vh;
-    background: radial-gradient(60% 60% at 30% 0%, rgba(79, 141, 255, 0.18), transparent 70%),
-                radial-gradient(50% 50% at 80% 10%, rgba(124, 92, 255, 0.16), transparent 70%);
+    background: radial-gradient(60% 60% at 30% 0%, rgba(var(--accent-rgb), 0.18), transparent 70%),
+                radial-gradient(50% 50% at 80% 10%, rgba(var(--accent2-rgb), 0.16), transparent 70%);
     pointer-events: none;
     z-index: 0;
   }
@@ -92,7 +94,7 @@
     place-items: center;
     color: #fff;
     background: linear-gradient(140deg, var(--accent), var(--accent-2));
-    box-shadow: 0 8px 20px -8px rgba(79, 141, 255, 0.9);
+    box-shadow: 0 8px 20px -8px rgba(var(--accent-rgb), 0.9);
     flex: 0 0 auto;
   }
   .brand-mark svg { width: 21px; height: 21px; }
@@ -114,6 +116,29 @@
   }
   .topnav a:hover { color: var(--text); background: var(--panel); text-decoration: none; }
   .topnav a.back { color: var(--text); border: 1px solid var(--line); }
+
+  .themes { display: flex; align-items: center; gap: 6px; padding: 0 6px; }
+
+  .theme-dot {
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    background: var(--dot);
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .theme-dot:hover { transform: scale(1.12); }
+  .theme-dot[aria-pressed="true"] { border-color: var(--text); }
+
+  @media (max-width: 620px) {
+    .themes { display: none; }
+  }
+
+  .colorbar { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+  .colorbar .theme-dot { width: 22px; height: 22px; }
 
   /* ------------------------------------------------------------- hero */
 
@@ -183,9 +208,9 @@
   .btn-primary {
     color: #fff;
     background: linear-gradient(140deg, var(--accent), var(--accent-2));
-    box-shadow: 0 14px 30px -14px rgba(79, 141, 255, 0.95);
+    box-shadow: 0 14px 30px -14px rgba(var(--accent-rgb), 0.95);
   }
-  .btn-primary:hover { box-shadow: 0 18px 36px -14px rgba(124, 92, 255, 1); }
+  .btn-primary:hover { box-shadow: 0 18px 36px -14px rgba(var(--accent2-rgb), 1); }
 
   .btn-ghost {
     color: var(--text);
@@ -263,8 +288,8 @@
     display: grid;
     place-items: center;
     color: var(--accent);
-    background: rgba(79, 141, 255, 0.11);
-    border: 1px solid rgba(79, 141, 255, 0.22);
+    background: rgba(var(--accent-rgb), 0.11);
+    border: 1px solid rgba(var(--accent-rgb), 0.22);
     margin-bottom: 14px;
   }
   .card .ico svg { width: 19px; height: 19px; }
@@ -414,6 +439,12 @@
         </span>
       </a>
       <nav class="topnav">
+      <div class="themes" role="group" aria-label="Theme colour">
+        <button class="theme-dot" type="button" data-theme="blue" style="--dot:#4f8dff" aria-label="Blue theme" title="Blue" aria-pressed="true"></button>
+        <button class="theme-dot" type="button" data-theme="orange" style="--dot:#ff8a3d" aria-label="Orange theme" title="Orange" aria-pressed="false"></button>
+        <button class="theme-dot" type="button" data-theme="green" style="--dot:#2fbf71" aria-label="Green theme" title="Green" aria-pressed="false"></button>
+        <button class="theme-dot" type="button" data-theme="violet" style="--dot:#b06bff" aria-label="Violet theme" title="Violet" aria-pressed="false"></button>
+      </div>
         <a class="opt" href="#install">Install</a>
         <a class="opt" href="https://github.com/devakhilus/luminahub" target="_blank" rel="noopener">GitHub</a>
         <a class="back" href="https://akhilus.thedev.me/">&larr; akhil.us</a>
@@ -435,15 +466,9 @@
         </p>
 
         <div class="actions">
-          <a class="btn btn-primary" id="dl-appimage" href="https://github.com/devakhilus/luminahub/releases/download/v0.6.3/LuminaHub-0.6.3-x86_64.AppImage">
+          <a class="btn btn-primary" href="#install">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-            Download AppImage
-          </a>
-          <a class="btn btn-ghost" id="dl-rpm" href="https://github.com/devakhilus/luminahub/releases/download/v0.6.3/luminahub-0.6.3-1.x86_64.rpm">.rpm</a>
-          <a class="btn btn-ghost" id="dl-deb" href="https://github.com/devakhilus/luminahub/releases/download/v0.6.3/luminahub_0.6.3_amd64.deb">.deb</a>
-          <a class="btn btn-ghost" href="https://github.com/devakhilus/luminahub" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.5 0 0 .9-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
-            Source
+            Install
           </a>
         </div>
 
@@ -750,6 +775,48 @@
         }
       })
       .catch(function () { /* offline or rate limited: keep the version written into the page */ });
+  })();
+</script>
+
+<script>
+  // The colour dots in the top bar pick the accent used across the page.
+  (function () {
+    var themes = {
+      blue: ['#4f8dff', '#7c5cff', '79, 141, 255', '124, 92, 255'],
+      orange: ['#ff8a3d', '#ff5f6d', '255, 138, 61', '255, 95, 109'],
+      green: ['#2fbf71', '#12a4a4', '47, 191, 113', '18, 164, 164'],
+      violet: ['#b06bff', '#ff5fa2', '176, 107, 255', '255, 95, 162']
+    };
+    var root = document.documentElement;
+
+    function apply(name) {
+      var theme = themes[name] || themes.blue;
+      root.style.setProperty('--accent', theme[0]);
+      root.style.setProperty('--accent-2', theme[1]);
+      root.style.setProperty('--accent-rgb', theme[2]);
+      root.style.setProperty('--accent2-rgb', theme[3]);
+      var dots = document.querySelectorAll('[data-theme]');
+      for (var i = 0; i < dots.length; i += 1) {
+        dots[i].setAttribute('aria-pressed', String(dots[i].getAttribute('data-theme') === name));
+      }
+    }
+
+    function remember(name) {
+      try { localStorage.setItem('luminahub-theme', name); } catch (error) { /* private mode */ }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem('luminahub-theme'); } catch (error) { /* private mode */ }
+    if (saved && themes[saved]) { apply(saved); }
+
+    var buttons = document.querySelectorAll('[data-theme]');
+    for (var i = 0; i < buttons.length; i += 1) {
+      buttons[i].addEventListener('click', function () {
+        var name = this.getAttribute('data-theme');
+        apply(name);
+        remember(name);
+      });
+    }
   })();
 </script>
 </body>
