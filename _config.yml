@@ -228,8 +228,5 @@ jekyll-archives:
     tag: /tags/:name/
     category: /categories/:name/
 
-# Add the projects.html to the header_pages
-header_pages:
-  - _tabs/projects.md
-  - _tabs/php.md
-  - _tabs/java.md
+# All tabs are unpublished (see _tabs/*), so the site has no navigation tabs.
+header_pages: []
