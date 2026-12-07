@@ -552,6 +552,21 @@
     }
     .topnav a:hover { background: var(--panel-2); }
   }
+
+  /* Small phones: tighten the first row so the brand, the theme dots and the
+     back link all fit on it without pushing the links row any further down. */
+  @media (max-width: 420px) {
+    .topbar-in { padding: 9px 12px; column-gap: 6px; }
+    .brand { gap: 9px; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 10px; }
+    .brand-mark svg { width: 18px; height: 18px; }
+    .brand-name { font-size: 14px; }
+    .toolbar { gap: 6px; }
+    .themes { gap: 4px; }
+    .theme-dot { width: 13px; height: 13px; }
+    .back { padding: 7px 9px; font-size: 12px; }
+    .topnav a { font-size: 13px; padding: 9px 8px; }
+  }
 </style>
 </head>
 <body>
