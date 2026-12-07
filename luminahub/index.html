@@ -78,13 +78,13 @@
   .topbar-in {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 8px;
     padding: 13px 24px;
     max-width: 1080px;
     margin: 0 auto;
   }
 
-  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand { display: flex; align-items: center; gap: 11px; margin-right: 10px; }
 
   .brand-mark {
     width: 38px;
@@ -103,7 +103,11 @@
   .brand-name { font-weight: 700; letter-spacing: -0.02em; font-size: 16px; }
   .brand-sub { font-size: 11.5px; color: var(--muted); }
 
-  .topnav { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  /* .toolbar keeps the theme dots and the back link beside the nav on desktop
+     and on its own row on small screens. */
+  .toolbar { display: contents; }
+
+  .topnav { order: 3; display: flex; align-items: center; gap: 8px; }
 
   .topnav a {
     color: var(--muted);
@@ -115,9 +119,20 @@
     transition: color .15s ease, background .15s ease;
   }
   .topnav a:hover { color: var(--text); background: var(--panel); text-decoration: none; }
-  .topnav a.back { color: var(--text); border: 1px solid var(--line); }
+  .back {
+    order: 4;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .back:hover { text-decoration: none; background: var(--panel); }
 
-  .themes { display: flex; align-items: center; gap: 6px; padding: 0 6px; }
+  .themes { order: 2; margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 0 6px; }
 
   @media (max-width: 480px) {
     .themes { gap: 4px; padding: 0; }
@@ -500,10 +515,42 @@
   .foot-links a:hover { color: var(--text); }
 
   @media (max-width: 640px) {
-    .topnav a.opt { display: none; }
     .hero { padding: 48px 0 26px; }
     .brand-sub { display: none; }
     section { padding-top: 46px; }
+  }
+
+  /* Phones: the brand and the back link stay on the first row, the Install and
+     GitHub links move to their own full-width row so they are always reachable. */
+  @media (max-width: 700px) {
+    .topbar-in { flex-wrap: wrap; row-gap: 10px; padding: 10px 16px; }
+    .brand { margin-right: 0; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+    .brand-name { font-size: 15px; }
+    .toolbar { display: flex; align-items: center; gap: 8px; order: 2; margin-left: auto; }
+    .themes { order: 0; margin-left: 0; padding: 0; }
+    .back { order: 0; padding: 8px 11px; font-size: 13px; }
+    .topnav {
+      order: 3;
+      width: 100%;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+    }
+    .topnav a {
+      flex: 1 1 0;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+    .topnav a:hover { background: var(--panel-2); }
   }
 </style>
 </head>
@@ -524,17 +571,19 @@
           <span class="brand-sub">App store by Akhil Uthaman</span>
         </span>
       </a>
-      <nav class="topnav">
-      <div class="themes" role="group" aria-label="Theme colour">
-        <button class="theme-dot" type="button" data-theme="blue" style="--dot:#4f8dff" aria-label="Blue theme" title="Blue" aria-pressed="true"></button>
-        <button class="theme-dot" type="button" data-theme="orange" style="--dot:#ff8a3d" aria-label="Orange theme" title="Orange" aria-pressed="false"></button>
-        <button class="theme-dot" type="button" data-theme="green" style="--dot:#2fbf71" aria-label="Green theme" title="Green" aria-pressed="false"></button>
-        <button class="theme-dot" type="button" data-theme="violet" style="--dot:#b06bff" aria-label="Violet theme" title="Violet" aria-pressed="false"></button>
-      </div>
-        <a class="opt" href="#install">Install</a>
-        <a class="opt" href="https://github.com/devakhilus/luminahub" target="_blank" rel="noopener">GitHub</a>
-        <a class="back" href="https://akhilus.thedev.me/">&larr; akhil.us</a>
+      <nav class="topnav" aria-label="Lumina Hub links">
+        <a href="#install">Install</a>
+        <a href="https://github.com/devakhilus/luminahub" target="_blank" rel="noopener">GitHub repo</a>
       </nav>
+      <div class="toolbar">
+        <div class="themes" role="group" aria-label="Theme colour">
+          <button class="theme-dot" type="button" data-theme="blue" style="--dot:#4f8dff" aria-label="Blue theme" title="Blue" aria-pressed="true"></button>
+          <button class="theme-dot" type="button" data-theme="orange" style="--dot:#ff8a3d" aria-label="Orange theme" title="Orange" aria-pressed="false"></button>
+          <button class="theme-dot" type="button" data-theme="green" style="--dot:#2fbf71" aria-label="Green theme" title="Green" aria-pressed="false"></button>
+          <button class="theme-dot" type="button" data-theme="violet" style="--dot:#b06bff" aria-label="Violet theme" title="Violet" aria-pressed="false"></button>
+        </div>
+        <a class="back" href="https://akhilus.thedev.me/">&larr; akhil.us</a>
+      </div>
     </div>
   </header>
 
