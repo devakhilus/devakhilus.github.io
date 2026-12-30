@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05040a">
+  <meta name="description" content="A luminous New Year 2027 greeting card. Count down to midnight, light up the sky, and send a personal wish to someone you love.">
+  <meta property="og:title" content="Happy New Year 2027 · A Keepsake Card">
+  <meta property="og:description" content="365 new opportunities. 12 new chapters. 1 beautiful journey. Open your New Year surprise.">
+  <meta property="og:type" content="website">
+  <title>Happy New Year 2027 · A Keepsake Card</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="is-loading">
+
+  <!-- Elegant loading screen -->
+  <div class="loader" id="loader" role="status" aria-label="Preparing your New Year surprise">
+    <div class="loader-inner">
+      <span class="loader-star" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 1.5c.7 6.1 4.4 9.8 10.5 10.5-6.1.7-9.8 4.4-10.5 10.5C11.3 16.4 7.6 12.7 1.5 12 7.6 11.3 11.3 7.6 12 1.5Z" fill="currentColor"/></svg>
+      </span>
+      <p class="loader-title">Lighting up <em>2027</em></p>
+      <div class="loader-track" aria-hidden="true"><span></span></div>
+      <p class="loader-note">A little magic is on its way</p>
+    </div>
+  </div>
+
+  <!-- Ambient atmosphere -->
+  <div class="stage" aria-hidden="true">
+    <div class="orb-layer parallax" data-speed="0.10"><span class="orb orb-violet"></span></div>
+    <div class="orb-layer parallax" data-speed="-0.07"><span class="orb orb-gold"></span></div>
+    <div class="orb-layer parallax" data-speed="0.16"><span class="orb orb-rose"></span></div>
+    <div class="grid-lines"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+  <canvas id="ambient-canvas" class="fx-canvas ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" class="fx-canvas fireworks-canvas" aria-hidden="true"></canvas>
+  <canvas id="trail-canvas" class="fx-canvas trail-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom cursor (desktop only) -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Music toggle -->
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play background music" data-label="Play music">
+    <span class="music-pulse" aria-hidden="true"></span>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- ============ INTRO ============ -->
+  <section class="intro" id="intro" aria-label="New Year 2027 countdown">
+    <div class="intro-aura" aria-hidden="true"></div>
+    <div class="intro-top">
+      <span class="intro-top-brand"><span class="star">✦</span> N°27 — A new chapter</span>
+      <span class="intro-top-date">January 01 · 2027</span>
+    </div>
+
+    <div class="intro-content">
+      <p class="eyebrow eyebrow-center intro-eyebrow" id="intro-eyebrow">
+        <span class="line" aria-hidden="true"></span>
+        <span class="eyebrow-text">A little magic for the year ahead</span>
+        <span class="line" aria-hidden="true"></span>
+      </p>
+
+      <div class="year-stack" aria-label="2027">
+        <span class="year-ghost" aria-hidden="true">2027</span>
+        <span class="year-main" aria-hidden="true">2027</span>
+      </div>
+
+      <h1 class="intro-tagline">Begin again, <em class="gold-text">beautifully.</em></h1>
+      <p class="intro-sub">A new year is a blank page. Let’s fill it with light, courage and a little stardust.</p>
+
+      <div class="intro-countdown">
+        <p class="countdown-label" data-countdown-label>2027 arrives in</p>
+        <div class="countdown countdown-large" data-countdown role="timer" aria-label="Countdown to New Year 2027">
+          <div class="count-cell"><span class="count-num" data-unit="days">00</span><span class="count-unit">Days</span></div>
+          <span class="count-sep" aria-hidden="true">:</span>
+          <div class="count-cell"><span class="count-num" data-unit="hours">00</span><span class="count-unit">Hours</span></div>
+          <span class="count-sep" aria-hidden="true">:</span>
+          <div class="count-cell"><span class="count-num" data-unit="minutes">00</span><span class="count-unit">Minutes</span></div>
+          <span class="count-sep" aria-hidden="true">:</span>
+          <div class="count-cell"><span class="count-num" data-unit="seconds">00</span><span class="count-unit">Seconds</span></div>
+        </div>
+      </div>
+
+      <button class="btn btn-gold btn-open" id="open-btn" type="button">
+        <span class="btn-label">Open Your New Year Surprise</span>
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+
+      <p class="intro-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        Best with sound on
+      </p>
+    </div>
+
+    <div class="intro-bottom" aria-hidden="true"><span>365 days</span><i></i><span>12 chapters</span><i></i><span>1 unforgettable year</span></div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <div class="experience" id="experience" aria-hidden="true" inert>
+
+    <!-- Floating navigation -->
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="New Year 2027 — back to top">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span class="brand-name">N°<em>27</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#wishes">The wish</a>
+        <a href="#personalize">Your card</a>
+      </nav>
+      <a class="nav-cta" href="#personalize">Create card</a>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="hero-sigil" aria-hidden="true">
+          <span class="sigil-ring sigil-ring-a parallax" data-speed="0.24"></span>
+          <span class="sigil-ring sigil-ring-b parallax" data-speed="0.12"></span>
+          <span class="sigil-star">✦</span>
+        </div>
+        <div class="hero-glow parallax" data-speed="0.2" aria-hidden="true"></div>
+
+        <div class="container hero-inner">
+          <p class="eyebrow eyebrow-center hero-eyebrow reveal">January 1, 2027 <span class="eyebrow-star" aria-hidden="true">✦</span> A fresh page</p>
+          <h1 class="hero-title reveal" style="--d:.08s" aria-label="Happy New Year 2027">
+            <span class="hero-line">Happy New</span>
+            <span class="hero-line">Year <em class="gold-text">2027</em></span>
+          </h1>
+          <p class="hero-quote reveal" style="--d:.18s">“365 new opportunities. 12 new chapters. 1 beautiful journey. <strong>Make every moment count.</strong>”</p>
+
+          <p class="personal-note reveal" id="personal-note" style="--d:.24s" hidden>
+            <span aria-hidden="true">✦</span> A card was made just for you. <a href="#personalize">See it below</a>
+          </p>
+
+          <div class="hero-countdown reveal" style="--d:.26s">
+            <span class="countdown-label" data-countdown-label>2027 arrives in</span>
+            <div class="countdown countdown-compact" data-countdown role="timer" aria-label="Countdown to New Year 2027">
+              <div class="count-cell"><span class="count-num" data-unit="days">00</span><span class="count-unit">Days</span></div>
+              <span class="count-sep" aria-hidden="true">:</span>
+              <div class="count-cell"><span class="count-num" data-unit="hours">00</span><span class="count-unit">Hours</span></div>
+              <span class="count-sep" aria-hidden="true">:</span>
+              <div class="count-cell"><span class="count-num" data-unit="minutes">00</span><span class="count-unit">Min</span></div>
+              <span class="count-sep" aria-hidden="true">:</span>
+              <div class="count-cell"><span class="count-num" data-unit="seconds">00</span><span class="count-unit">Sec</span></div>
+            </div>
+          </div>
+
+          <div class="hero-actions reveal" style="--d:.34s">
+            <a class="btn btn-gold" href="#personalize">
+              <span class="btn-label">Create your card</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn btn-ghost" id="sky-btn" type="button" data-fireworks>
+              <span class="btn-label">Light up the sky</span>
+              <svg class="btn-icon sparkle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.7 4.3 9.4 10 10-5.7.6-9.4 4.3-10 10-.6-5.7-4.3-9.4-10-10 5.7-.6 9.4-4.3 10-10Z" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#wishes" aria-label="Scroll to the New Year wish">
+          <span>Scroll to begin</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <!-- THE WISH -->
+      <section class="section wishes" id="wishes">
+        <div class="wishes-glow parallax" data-speed="0.08" aria-hidden="true"></div>
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow">01 — A wish for you</p>
+            <h2 class="section-title">For the year that <em class="gold-text">changes everything.</em></h2>
+          </header>
+
+          <div class="wishes-grid">
+            <article class="letter glass tilt reveal" style="--d:.08s">
+              <span class="letter-mark" aria-hidden="true">“</span>
+              <p class="letter-salutation">Dear friend,</p>
+              <p>Tonight, the world pauses between what was and what could be. Take a breath. You made it here — and that is worth celebrating.</p>
+              <p>In 2027, may your days be gentler and your dreams bolder. May you find courage in the unknown, laughter in the ordinary, and people who feel like home.</p>
+              <p>When the road bends, may it lead you somewhere beautiful. And when it doesn’t, may you find a little light to carry anyway.</p>
+              <p class="letter-emphasis">This is your year. <em class="gold-text">Write it beautifully.</em></p>
+              <footer class="letter-sign">With love, hope &amp; a little stardust <span>— 2027</span></footer>
+            </article>
+
+            <div class="chapter-grid">
+              <article class="chapter glass tilt reveal" style="--d:.14s">
+                <div class="chapter-top">
+                  <span class="chapter-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.8L21 10l-4.6 4.2 1.3 6.3L12 17.2 6.3 20.5l1.3-6.3L3 10l6.4-1.2L12 3Z"/></svg>
+                  </span>
+                  <span class="chapter-no" aria-hidden="true">01</span>
+                </div>
+                <h3>Dream louder</h3>
+                <p>Give the quiet hopes a stage. Take the first step before you feel ready.</p>
+              </article>
+
+              <article class="chapter glass tilt reveal" style="--d:.2s">
+                <div class="chapter-top">
+                  <span class="chapter-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.2 2.3L12.5 21 21 3Z"/><path d="m10.2 12.8 4.6-4.6"/></svg>
+                  </span>
+                  <span class="chapter-no" aria-hidden="true">02</span>
+                </div>
+                <h3>Move braver</h3>
+                <p>Say yes to what stretches you. Say no to what dims your light.</p>
+              </article>
+
+              <article class="chapter glass tilt reveal" style="--d:.26s">
+                <div class="chapter-top">
+                  <span class="chapter-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M20.8 5.9a5.2 5.2 0 0 0-7.4 0L12 7.3l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 22l8.8-8.7a5.2 5.2 0 0 0 0-7.4Z"/></svg>
+                  </span>
+                  <span class="chapter-no" aria-hidden="true">03</span>
+                </div>
+                <h3>Love deeper</h3>
+                <p>Call more. Listen longer. Keep the people who make life feel like home.</p>
+              </article>
+
+              <article class="chapter glass tilt reveal" style="--d:.32s">
+                <div class="chapter-top">
+                  <span class="chapter-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>
+                  </span>
+                  <span class="chapter-no" aria-hidden="true">04</span>
+                </div>
+                <h3>Pause often</h3>
+                <p>Slow mornings, long walks, full lungs. The best moments rarely hurry.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERLUDE -->
+      <section class="interlude" aria-label="A thought for the year ahead">
+        <div class="interlude-halo parallax" data-speed="0.16" aria-hidden="true"></div>
+        <div class="container interlude-inner">
+          <span class="interlude-star reveal" aria-hidden="true">✦</span>
+          <p class="interlude-quote reveal" style="--d:.08s">The best is <em class="gold-text">yet to come.</em></p>
+          <p class="interlude-sub reveal" style="--d:.18s">— and it starts tonight.</p>
+        </div>
+      </section>
+
+      <!-- PERSONALIZE -->
+      <section class="section studio" id="personalize">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow">02 — Make it yours</p>
+            <h2 class="section-title">A little card, <em class="gold-text">made personal.</em></h2>
+            <p class="section-sub">Add a name, choose a mood, and turn this moment into a keepsake you can send to someone who matters.</p>
+          </header>
+
+          <div class="studio-grid">
+            <!-- Form -->
+            <form class="studio-form glass reveal" id="card-form" novalidate style="--d:.08s">
+              <div class="field">
+                <label for="name-input">Name on the card</label>
+                <input id="name-input" name="name" type="text" maxlength="24" autocomplete="name" placeholder="e.g. Aarav" required aria-describedby="name-hint name-error">
+                <p class="field-hint" id="name-hint">Your name, or the name of someone you love.</p>
+                <p class="field-error" id="name-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="from-input">From <span>(optional)</span></label>
+                <input id="from-input" name="from" type="text" maxlength="24" autocomplete="name" placeholder="Who is sending this wish?">
+              </div>
+
+              <fieldset class="tone-field">
+                <legend>Choose the mood of your wish</legend>
+                <div class="tone-options">
+                  <label class="tone-option">
+                    <input type="radio" name="tone" value="heartfelt" checked>
+                    <span>Heartfelt</span>
+                  </label>
+                  <label class="tone-option">
+                    <input type="radio" name="tone" value="radiant">
+                    <span>Radiant</span>
+                  </label>
+                  <label class="tone-option">
+                    <input type="radio" name="tone" value="adventurous">
+                    <span>Adventurous</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <button class="btn btn-gold btn-full" type="submit">
+                <span class="btn-label">Create my card</span>
+                <svg class="btn-icon sparkle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 5.7 4.3 9.4 10 10-5.7.6-9.4 4.3-10 10-.6-5.7-4.3-9.4-10-10 5.7-.6 9.4-4.3 10-10Z" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <p class="form-footnote">No sign-up. No spam. Just a little joy to share.</p>
+            </form>
+
+            <!-- Card preview -->
+            <div class="card-stage reveal" style="--d:.18s">
+              <div class="card-float" id="card-float">
+                <span class="card-orbit" aria-hidden="true"></span>
+                <article class="greeting-card tilt" id="greeting-card" aria-label="Your personalized New Year card">
+                  <div class="card-inner">
+                    <div class="card-top">
+                      <span aria-hidden="true">✦</span>
+                      <span>New Year · 2027</span>
+                      <span aria-hidden="true">✦</span>
+                    </div>
+
+                    <p class="card-kicker">A fresh chapter begins</p>
+                    <p class="card-title">Happy <em class="gold-text">New Year</em></p>
+                    <div class="card-divider" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+
+                    <p class="card-to" id="card-to">Dear <strong id="card-name">Friend</strong>,</p>
+                    <p class="card-message" id="card-message">May 2027 bring you quiet joy, brave beginnings, and every beautiful thing you’ve been too shy to wish for. You deserve a year that feels like sunlight.</p>
+                    <p class="card-signoff">With love &amp; light,<br><span id="card-from">Someone who adores you</span></p>
+
+                    <div class="card-bottom" aria-hidden="true">
+                      <span>365 opportunities</span>
+                      <span>✦</span>
+                      <span>Est. 2027</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="card-actions" aria-label="Share your card">
+                <a class="btn btn-whatsapp" id="whatsapp-share" href="https://wa.me/?text=Happy%20New%20Year%202027%21%20Open%20your%20surprise%3A%20https%3A%2F%2Fakhilus.thedev.me%2FNewYearGrCard" target="_blank" rel="noopener noreferrer">
+                  <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.35-.35.52-.53.17-.17.23-.3.35-.5.12-.2.06-.37-.02-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.45 6.6 2.02 12.05 2.02c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.44h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+                  <span class="btn-label">Share on WhatsApp</span>
+                </a>
+                <button class="btn btn-ghost btn-small" id="save-card" type="button">
+                  <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+                  <span class="btn-label">Save card</span>
+                </button>
+                <button class="btn btn-ghost btn-small" id="copy-link" type="button">
+                  <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2-2A5 5 0 0 0 12 4l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.07 0l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></svg>
+                  <span class="btn-label">Copy link</span>
+                </button>
+              </div>
+              <p class="card-caption">Your card updates as you type it. Share it in one tap.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-emblem" aria-hidden="true"><span>✦</span></div>
+        <p class="footer-title reveal">Here’s to the <em class="gold-text">next chapter.</em></p>
+        <p class="footer-sub reveal" style="--d:.1s">Thank you for being part of this little universe. Now go make some light.</p>
+        <div class="footer-meta">
+          <span>© 2027 · A New Year keepsake</span>
+          <span class="footer-heart">Made with <span aria-hidden="true">❤️</span><span class="sr-only">love</span> for a brighter 2027</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Small UI feedback -->
+  <div class="sky-hint" id="sky-hint" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 2c.6 5.7 4.3 9.4 10 10-5.7.6-9.4 4.3-10 10-.6-5.7-4.3-9.4-10-10 5.7-.6 9.4-4.3 10-10Z" fill="currentColor"/></svg>
+    Tap anywhere to light up the sky
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
